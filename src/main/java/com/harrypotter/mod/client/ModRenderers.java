@@ -25,12 +25,18 @@ public class ModRenderers {
         biped(ModEntities.VOLDEMORT.get(), "steve", 1.0F);
         biped(ModEntities.DUMBLEDORE.get(), "steve", 1.0F);
         biped(ModEntities.SNAPE.get(), "steve", 1.0F);
-        RenderingRegistry.registerEntityRenderingHandler(ModEntities.ACROMANTULA.get(), SpiderRenderer::new);
+        RenderingRegistry.registerEntityRenderingHandler(ModEntities.ACROMANTULA.get(), manager ->
+                new SpiderRenderer<com.harrypotter.mod.entities.AcromantulaEntity>(manager) {
+                    @Override
+                    public ResourceLocation getTextureLocation(com.harrypotter.mod.entities.AcromantulaEntity e) {
+                        return new ResourceLocation("harrypotter", "textures/entity/acromantula.png");
+                    }
+                });
         RenderingRegistry.registerEntityRenderingHandler(ModEntities.PHOENIX.get(), manager ->
                 new MobRenderer<PhoenixEntity, ChickenModel<PhoenixEntity>>(manager, new ChickenModel<>(), 0.3F) {
                     @Override
                     public ResourceLocation getTextureLocation(PhoenixEntity e) {
-                        return new ResourceLocation("textures/entity/chicken.png");
+                        return new ResourceLocation("harrypotter", "textures/entity/phoenix.png");
                     }
                 });
     }
@@ -41,7 +47,8 @@ public class ModRenderers {
                 new BipedRenderer<T, BipedModel<T>>(manager, new BipedModel<T>(net.minecraft.client.renderer.RenderType::entityCutoutNoCull, 0.0F, 0.0F, 64, 64), 0.5F) {
                     @Override
                     public ResourceLocation getTextureLocation(T e) {
-                        return location;
+                        ResourceLocation own = new ResourceLocation("harrypotter", "textures/entity/" + type.getRegistryName().getPath() + ".png");
+                        return net.minecraft.client.Minecraft.getInstance().getResourceManager().hasResource(own) ? own : location;
                     }
 
                     @Override
