@@ -60,11 +60,12 @@ public class WandItem extends Item {
             if (spell != null) {
                 boolean success = spell.cast(world, player, stack, this.powerMultiplier);
                 if (success) {
+                    spawnParticles((net.minecraft.world.server.ServerWorld) world, player, spell);
                     // Можно добавить кулдаун или расход маны позже
                     player.getCooldowns().addCooldown(this, spell.getCooldown());
                 }
             } else {
-                player.displayClientMessage(new StringTextComponent("§cNo spell selected!"), true);
+                player.displayClientMessage(new StringTextComponent("§cЗаклинание не выбрано!"), true);
             }
         }
 
@@ -83,14 +84,59 @@ public class WandItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable World world, List<ITextComponent> tooltip, ITooltipFlag flag) {
-        tooltip.add(new StringTextComponent("Owner: " + ownerName).withStyle(TextFormatting.GOLD));
-        tooltip.add(new StringTextComponent("Wood: " + wood).withStyle(TextFormatting.GRAY));
-        tooltip.add(new StringTextComponent("Core: " + core).withStyle(TextFormatting.GRAY));
-        tooltip.add(new StringTextComponent("Power: x" + powerMultiplier).withStyle(TextFormatting.AQUA));
+        tooltip.add(new StringTextComponent("Владелец: " + ru(ownerName)).withStyle(TextFormatting.GOLD));
+        tooltip.add(new StringTextComponent("Древесина: " + ru(wood)).withStyle(TextFormatting.GRAY));
+        tooltip.add(new StringTextComponent("Сердцевина: " + ru(core)).withStyle(TextFormatting.GRAY));
+        tooltip.add(new StringTextComponent("Сила: x" + powerMultiplier).withStyle(TextFormatting.AQUA));
 
         String selected = getSelectedSpell(stack);
-        tooltip.add(new StringTextComponent("Selected Spell: " + selected).withStyle(TextFormatting.GREEN));
+        tooltip.add(new StringTextComponent("Заклинание: " + (SpellRegistry.getSpell(selected) != null ? SpellRegistry.getSpell(selected).getDisplayName() : selected)).withStyle(TextFormatting.GREEN));
 
         super.appendHoverText(stack, world, tooltip, flag);
+    }
+
+    private static String ru(String value) {
+        switch (value) {
+            case "Harry Potter": return "Гарри Поттер";
+            case "Hermione Granger": return "Гермиона Грейнджер";
+            case "Ron Weasley": return "Рон Уизли";
+            case "Lord Voldemort": return "Волан-де-Морт";
+            case "Elder Wand": return "Бузинная палочка";
+            case "Severus Snape": return "Северус Снейп";
+            case "Draco Malfoy": return "Драко Малфой";
+            case "Bellatrix Lestrange": return "Беллатриса Лестрейндж";
+            case "Holly": return "остролист";
+            case "Vine": return "виноградная лоза";
+            case "Willow": return "ива";
+            case "Yew": return "тис";
+            case "Elder": return "бузина";
+            case "Hawthorn": return "боярышник";
+            case "Walnut": return "грецкий орех";
+            case "Unknown": return "неизвестно";
+            case "Phoenix Feather": return "перо феникса";
+            case "Dragon Heartstring": return "сердечная жила дракона";
+            case "Unicorn Hair": return "волос единорога";
+            case "Thestral Tail Hair": return "волос из хвоста фестрала";
+            default: return value;
+        }
+    }
+
+    private static void spawnParticles(net.minecraft.world.server.ServerWorld world, PlayerEntity player, Spell spell) {
+        net.minecraft.particles.IParticleData particle;
+        switch (spell.getType()) {
+            case DARK:
+            case CURSE: particle = net.minecraft.particles.ParticleTypes.SMOKE; break;
+            case HEX:
+            case JINX: particle = net.minecraft.particles.ParticleTypes.WITCH; break;
+            case HEALING: particle = net.minecraft.particles.ParticleTypes.HAPPY_VILLAGER; break;
+            case CHARM: particle = net.minecraft.particles.ParticleTypes.END_ROD; break;
+            default: particle = net.minecraft.particles.ParticleTypes.ENCHANTED_HIT;
+        }
+        net.minecraft.util.math.vector.Vector3d from = player.getEyePosition(1.0F);
+        double length = from.distanceTo(player.pick(16.0D, 1.0F, false).getLocation());
+        for (double d = 1.0D; d <= length; d += 0.5D) {
+            net.minecraft.util.math.vector.Vector3d p = from.add(player.getLookAngle().scale(d));
+            world.sendParticles(particle, p.x, p.y - 0.2D, p.z, 2, 0.05D, 0.05D, 0.05D, 0.01D);
+        }
     }
 }

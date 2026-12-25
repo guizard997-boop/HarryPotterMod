@@ -14,7 +14,7 @@ import java.util.List;
 
 public class LevicorpusSpell extends Spell {
     public LevicorpusSpell() {
-        super("levicorpus", "Levicorpus", 30, 12, SpellType.JINX);
+        super("levicorpus", "Левикорпус", 30, 12, SpellType.JINX);
     }
 
     @Override
@@ -42,7 +42,7 @@ public class LevicorpusSpell extends Spell {
         if (closest != null) {
             closest.setDeltaMovement(0, 0.9 * powerMultiplier, 0);
             closest.hurtMarked = true;
-            player.displayClientMessage(new StringTextComponent("§dLevicorpus!"), true);
+            player.displayClientMessage(new StringTextComponent("§dЛевикорпус!"), true);
             player.playSound(SoundEvents.ENDER_DRAGON_FLAP, 0.6f, 1.6f);
             return true;
         }

@@ -16,7 +16,7 @@ import java.util.List;
 public class WingardiumLeviosaSpell extends Spell {
 
     public WingardiumLeviosaSpell() {
-        super("wingardium_leviosa", "Wingardium Leviosa", 25, 12, SpellType.CHARM);
+        super("wingardium_leviosa", "Вингардиум Левиоса", 25, 12, SpellType.CHARM);
     }
 
     @Override
@@ -43,12 +43,12 @@ public class WingardiumLeviosaSpell extends Spell {
         }
 
         if (!items.isEmpty() || !entities.isEmpty()) {
-            player.displayClientMessage(new StringTextComponent("§aWingardium Leviosa!"), true);
+            player.displayClientMessage(new StringTextComponent("§aВингардиум Левиоса!"), true);
             player.playSound(SoundEvents.ENDER_DRAGON_FLAP, 0.5f, 1.8f);
             return true;
         }
 
-        player.displayClientMessage(new StringTextComponent("§7Nothing to levitate."), true);
+        player.displayClientMessage(new StringTextComponent("§7Нечего поднимать."), true);
         return false;
     }
 }

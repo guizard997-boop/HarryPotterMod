@@ -11,13 +11,13 @@ import net.minecraft.world.World;
 public class NoxSpell extends Spell {
 
     public NoxSpell() {
-        super("nox", "Nox", 5, 0, SpellType.UTILITY);
+        super("nox", "Нокс", 5, 0, SpellType.UTILITY);
     }
 
     @Override
     public boolean cast(World world, PlayerEntity player, ItemStack wand, float powerMultiplier) {
         player.removeEffect(Effects.NIGHT_VISION);
-        player.displayClientMessage(new StringTextComponent("§7Nox."), true);
+        player.displayClientMessage(new StringTextComponent("§7Нокс."), true);
         player.playSound(SoundEvents.FIRE_EXTINGUISH, 0.7f, 1.2f);
         return true;
     }

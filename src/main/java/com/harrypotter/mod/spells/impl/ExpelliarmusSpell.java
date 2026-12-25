@@ -15,7 +15,7 @@ import java.util.List;
 public class ExpelliarmusSpell extends Spell {
 
     public ExpelliarmusSpell() {
-        super("expelliarmus", "Expelliarmus", 30, 15, SpellType.CHARM);
+        super("expelliarmus", "Экспеллиармус", 30, 15, SpellType.CHARM);
     }
 
     @Override
@@ -58,12 +58,12 @@ public class ExpelliarmusSpell extends Spell {
             closest.setDeltaMovement(closest.getDeltaMovement().add(knockback));
             closest.hurtMarked = true;
 
-            player.displayClientMessage(new StringTextComponent("§bExpelliarmus!"), true);
+            player.displayClientMessage(new StringTextComponent("§bЭкспеллиармус!"), true);
             player.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.0f, 1.3f);
             return true;
         }
 
-        player.displayClientMessage(new StringTextComponent("§7No target found."), true);
+        player.displayClientMessage(new StringTextComponent("§7Цель не найдена."), true);
         return false;
     }
 }

@@ -13,6 +13,8 @@ public class HermioneNPC extends CreatureEntity {
 
     public HermioneNPC(EntityType<? extends CreatureEntity> type, World world) {
         super(type, world);
+        com.harrypotter.mod.entities.WizardAI.setup(this, this.goalSelector, this.targetSelector,
+                com.harrypotter.mod.init.ModItems.HERMIONE_WAND.get(), false);
     }
 
     public static AttributeModifierMap.MutableAttribute createAttributes() {

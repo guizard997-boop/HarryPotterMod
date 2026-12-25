@@ -50,6 +50,14 @@ public class ModItems {
             () -> new WandItem(new Item.Properties().tab(ModItemGroup.HARRY_POTTER_TAB).stacksTo(1),
                     "Bellatrix Lestrange", "Walnut", "Dragon Heartstring", 1.35f));
 
+    // ========== МЁТЛЫ ==========
+
+    public static final RegistryObject<Item> BROOM = ITEMS.register("broom",
+            () -> new com.harrypotter.mod.items.BroomItem(new Item.Properties().tab(ModItemGroup.HARRY_POTTER_TAB).stacksTo(1), 0.6D));
+
+    public static final RegistryObject<Item> RACING_BROOM = ITEMS.register("racing_broom",
+            () -> new com.harrypotter.mod.items.BroomItem(new Item.Properties().tab(ModItemGroup.HARRY_POTTER_TAB).stacksTo(1), 1.1D));
+
     // ========== SPAWN EGGS ==========
 
     public static final RegistryObject<Item> DEMENTOR_SPAWN_EGG = ITEMS.register("dementor_spawn_egg",

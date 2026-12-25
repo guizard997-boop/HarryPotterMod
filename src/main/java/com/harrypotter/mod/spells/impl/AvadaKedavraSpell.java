@@ -16,14 +16,14 @@ import java.util.List;
 public class AvadaKedavraSpell extends Spell {
 
     public AvadaKedavraSpell() {
-        super("avada_kedavra", "Avada Kedavra", 100, 50, SpellType.DARK);
+        super("avada_kedavra", "Авада Кедавра", 100, 50, SpellType.DARK);
     }
 
     @Override
     public boolean cast(World world, PlayerEntity player, ItemStack wand, float powerMultiplier) {
         // Только на палочках с высоким множителем (Voldemort / Elder) будет реально сильным
         if (powerMultiplier < 1.3f) {
-            player.displayClientMessage(new StringTextComponent("§4Your wand resists the Dark Arts..."), true);
+            player.displayClientMessage(new StringTextComponent("§4Палочка противится Тёмным искусствам..."), true);
             return false;
         }
 
@@ -58,12 +58,12 @@ public class AvadaKedavraSpell extends Spell {
                 closest.setHealth(0);
             }
 
-            player.displayClientMessage(new StringTextComponent("§2§lAvada Kedavra!"), true);
+            player.displayClientMessage(new StringTextComponent("§2§lАвада Кедавра!"), true);
             player.playSound(SoundEvents.WITHER_SPAWN, 0.8f, 0.5f);
             return true;
         }
 
-        player.displayClientMessage(new StringTextComponent("§7No target found."), true);
+        player.displayClientMessage(new StringTextComponent("§7Цель не найдена."), true);
         return false;
     }
 }

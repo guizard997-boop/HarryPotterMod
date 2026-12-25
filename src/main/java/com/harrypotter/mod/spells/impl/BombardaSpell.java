@@ -16,7 +16,7 @@ import net.minecraft.world.World;
 public class BombardaSpell extends Spell {
 
     public BombardaSpell() {
-        super("bombarda", "Bombarda", 50, 25, SpellType.CURSE);
+        super("bombarda", "Бомбарда", 50, 25, SpellType.CURSE);
     }
 
     @Override
@@ -37,7 +37,7 @@ public class BombardaSpell extends Spell {
         float power = 2.0f * powerMultiplier;
         world.explode(player, hitPos.x, hitPos.y, hitPos.z, power, Explosion.Mode.BREAK);
 
-        player.displayClientMessage(new StringTextComponent("§cBombarda!"), true);
+        player.displayClientMessage(new StringTextComponent("§cБомбарда!"), true);
         player.playSound(SoundEvents.GENERIC_EXPLODE, 1.0f, 1.0f);
         return true;
     }

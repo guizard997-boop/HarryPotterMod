@@ -15,7 +15,7 @@ import java.util.List;
 
 public class HomenumRevelioSpell extends Spell {
     public HomenumRevelioSpell() {
-        super("homenum_revelio", "Homenum Revelio", 40, 15, SpellType.CHARM);
+        super("homenum_revelio", "Гоменум Ревелио", 40, 15, SpellType.CHARM);
     }
 
     @Override
@@ -30,7 +30,7 @@ public class HomenumRevelioSpell extends Spell {
             count++;
         }
 
-        player.displayClientMessage(new StringTextComponent("§eHomenum Revelio! Found: " + count), true);
+        player.displayClientMessage(new StringTextComponent("§eГоменум Ревелио! Найдено: " + count), true);
         player.playSound(SoundEvents.ENCHANTMENT_TABLE_USE, 1.0f, 0.7f);
         return true;
     }

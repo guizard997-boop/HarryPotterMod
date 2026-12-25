@@ -18,7 +18,7 @@ import java.util.List;
 public class SectumsempraSpell extends Spell {
 
     public SectumsempraSpell() {
-        super("sectumsempra", "Sectumsempra", 45, 25, SpellType.CURSE);
+        super("sectumsempra", "Сектумсемпра", 45, 25, SpellType.CURSE);
     }
 
     @Override
@@ -49,7 +49,7 @@ public class SectumsempraSpell extends Spell {
             closest.hurt(DamageSource.MAGIC, damage);
             closest.addEffect(new EffectInstance(Effects.WITHER, 100, 1)); // кровотечение
 
-            player.displayClientMessage(new StringTextComponent("§4Sectumsempra!"), true);
+            player.displayClientMessage(new StringTextComponent("§4Сектумсемпра!"), true);
             player.playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.0f, 0.6f);
             return true;
         }

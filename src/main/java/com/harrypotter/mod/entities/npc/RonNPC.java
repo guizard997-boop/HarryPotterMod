@@ -13,6 +13,8 @@ public class RonNPC extends CreatureEntity {
 
     public RonNPC(EntityType<? extends CreatureEntity> type, World world) {
         super(type, world);
+        com.harrypotter.mod.entities.WizardAI.setup(this, this.goalSelector, this.targetSelector,
+                com.harrypotter.mod.init.ModItems.RON_WAND.get(), false);
     }
 
     public static AttributeModifierMap.MutableAttribute createAttributes() {

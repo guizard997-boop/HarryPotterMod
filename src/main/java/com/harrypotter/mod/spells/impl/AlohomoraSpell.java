@@ -19,7 +19,7 @@ import net.minecraft.world.World;
 public class AlohomoraSpell extends Spell {
 
     public AlohomoraSpell() {
-        super("alohomora", "Alohomora", 15, 5, SpellType.CHARM);
+        super("alohomora", "Алохомора", 15, 5, SpellType.CHARM);
     }
 
     @Override
@@ -38,7 +38,7 @@ public class AlohomoraSpell extends Spell {
                 if (state.hasProperty(BlockStateProperties.OPEN)) {
                     boolean open = state.getValue(BlockStateProperties.OPEN);
                     world.setBlock(pos, state.setValue(BlockStateProperties.OPEN, !open), 3);
-                    player.displayClientMessage(new StringTextComponent("§eAlohomora!"), true);
+                    player.displayClientMessage(new StringTextComponent("§eАлохомора!"), true);
                     player.playSound(SoundEvents.IRON_DOOR_OPEN, 1.0f, 1.2f);
                     return true;
                 }
@@ -47,7 +47,7 @@ public class AlohomoraSpell extends Spell {
             // Можно добавить сундуки и т.д. позже
         }
 
-        player.displayClientMessage(new StringTextComponent("§7Nothing to unlock."), true);
+        player.displayClientMessage(new StringTextComponent("§7Нечего открывать."), true);
         return false;
     }
 }

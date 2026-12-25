@@ -18,7 +18,7 @@ import java.util.List;
 public class StupefySpell extends Spell {
 
     public StupefySpell() {
-        super("stupefy", "Stupefy", 25, 12, SpellType.CHARM);
+        super("stupefy", "Остолбеней", 25, 12, SpellType.CHARM);
     }
 
     @Override
@@ -56,12 +56,12 @@ public class StupefySpell extends Spell {
             closest.addEffect(new EffectInstance(Effects.BLINDNESS, duration / 2, 0));
             closest.addEffect(new EffectInstance(Effects.CONFUSION, duration, 0));
 
-            player.displayClientMessage(new StringTextComponent("§cStupefy!"), true);
+            player.displayClientMessage(new StringTextComponent("§cОстолбеней!"), true);
             player.playSound(SoundEvents.PLAYER_ATTACK_CRIT, 1.0f, 0.8f);
             return true;
         }
 
-        player.displayClientMessage(new StringTextComponent("§7No target found."), true);
+        player.displayClientMessage(new StringTextComponent("§7Цель не найдена."), true);
         return false;
     }
 }

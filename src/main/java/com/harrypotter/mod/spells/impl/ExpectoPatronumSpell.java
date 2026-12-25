@@ -12,7 +12,7 @@ import net.minecraft.world.World;
 public class ExpectoPatronumSpell extends Spell {
 
     public ExpectoPatronumSpell() {
-        super("expecto_patronum", "Expecto Patronum", 120, 40, SpellType.CHARM);
+        super("expecto_patronum", "Экспекто Патронум", 120, 40, SpellType.CHARM);
     }
 
     @Override
@@ -25,7 +25,7 @@ public class ExpectoPatronumSpell extends Spell {
         player.addEffect(new EffectInstance(Effects.NIGHT_VISION, duration, 0));
         player.addEffect(new EffectInstance(Effects.GLOWING, 40, 0)); // визуальный эффект патронуса
 
-        player.displayClientMessage(new StringTextComponent("§b§lExpecto Patronum!"), true);
+        player.displayClientMessage(new StringTextComponent("§b§lЭкспекто Патронум!"), true);
         player.playSound(SoundEvents.BEACON_ACTIVATE, 1.0f, 1.5f);
         return true;
     }

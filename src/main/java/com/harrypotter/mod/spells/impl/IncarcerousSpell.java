@@ -16,7 +16,7 @@ import java.util.List;
 
 public class IncarcerousSpell extends Spell {
     public IncarcerousSpell() {
-        super("incarcerous", "Incarcerous", 35, 15, SpellType.CHARM);
+        super("incarcerous", "Инкарцеро", 35, 15, SpellType.CHARM);
     }
 
     @Override
@@ -45,7 +45,7 @@ public class IncarcerousSpell extends Spell {
             int duration = (int) (100 * powerMultiplier);
             closest.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, duration, 4));
             closest.addEffect(new EffectInstance(Effects.DIG_SLOWDOWN, duration, 3));
-            player.displayClientMessage(new StringTextComponent("§eIncarcerous!"), true);
+            player.displayClientMessage(new StringTextComponent("§eИнкарцеро!"), true);
             player.playSound(SoundEvents.LEASH_KNOT_PLACE, 1.0f, 0.8f);
             return true;
         }

@@ -13,7 +13,7 @@ import java.util.List;
 
 public class FiniteIncantatemSpell extends Spell {
     public FiniteIncantatemSpell() {
-        super("finite_incantatem", "Finite Incantatem", 25, 10, SpellType.CHARM);
+        super("finite_incantatem", "Фините Инкантатем", 25, 10, SpellType.CHARM);
     }
 
     @Override
@@ -27,7 +27,7 @@ public class FiniteIncantatemSpell extends Spell {
             e.removeAllEffects();
         }
 
-        player.displayClientMessage(new StringTextComponent("§fFinite Incantatem!"), true);
+        player.displayClientMessage(new StringTextComponent("§fФините Инкантатем!"), true);
         player.playSound(SoundEvents.BEACON_DEACTIVATE, 0.8f, 1.2f);
         return true;
     }

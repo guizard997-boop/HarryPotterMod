@@ -12,7 +12,7 @@ import net.minecraft.world.World;
 public class ProtegoSpell extends Spell {
 
     public ProtegoSpell() {
-        super("protego", "Protego", 40, 20, SpellType.CHARM);
+        super("protego", "Протего", 40, 20, SpellType.CHARM);
     }
 
     @Override
@@ -21,7 +21,7 @@ public class ProtegoSpell extends Spell {
         player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, duration, 2, false, true));
         player.addEffect(new EffectInstance(Effects.ABSORPTION, duration, 1, false, true));
 
-        player.displayClientMessage(new StringTextComponent("§bProtego!"), true);
+        player.displayClientMessage(new StringTextComponent("§bПротего!"), true);
         player.playSound(SoundEvents.SHIELD_BLOCK, 1.0f, 1.0f);
         return true;
     }

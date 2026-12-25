@@ -31,5 +31,7 @@
   "entity.harrypotter.dumbledore": "Альбус Дамблдор",
   "entity.harrypotter.snape": "Северус Снейп",
   "key.categories.harrypotter": "Гарри Поттер",
-  "key.harrypotter.cycle_spell": "Меню заклинаний"
+  "key.harrypotter.cycle_spell": "Меню заклинаний",
+  "item.harrypotter.broom": "Метла",
+  "item.harrypotter.racing_broom": "Гоночная метла"
 }

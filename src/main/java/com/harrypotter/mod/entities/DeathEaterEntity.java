@@ -15,6 +15,8 @@ public class DeathEaterEntity extends MonsterEntity {
 
     public DeathEaterEntity(EntityType<? extends MonsterEntity> type, World world) {
         super(type, world);
+        com.harrypotter.mod.entities.WizardAI.setup(this, this.goalSelector, this.targetSelector,
+                com.harrypotter.mod.init.ModItems.BELLATRIX_WAND.get(), true);
     }
 
     public static AttributeModifierMap.MutableAttribute createAttributes() {

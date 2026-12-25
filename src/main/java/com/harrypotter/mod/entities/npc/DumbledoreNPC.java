@@ -13,6 +13,8 @@ public class DumbledoreNPC extends CreatureEntity {
 
     public DumbledoreNPC(EntityType<? extends CreatureEntity> type, World world) {
         super(type, world);
+        com.harrypotter.mod.entities.WizardAI.setup(this, this.goalSelector, this.targetSelector,
+                com.harrypotter.mod.init.ModItems.ELDER_WAND.get(), false);
     }
 
     public static AttributeModifierMap.MutableAttribute createAttributes() {

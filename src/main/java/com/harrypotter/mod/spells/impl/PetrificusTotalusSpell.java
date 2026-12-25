@@ -17,7 +17,7 @@ import java.util.List;
 public class PetrificusTotalusSpell extends Spell {
 
     public PetrificusTotalusSpell() {
-        super("petrificus_totalus", "Petrificus Totalus", 35, 18, SpellType.JINX);
+        super("petrificus_totalus", "Петрификус Тоталус", 35, 18, SpellType.JINX);
     }
 
     @Override
@@ -50,12 +50,12 @@ public class PetrificusTotalusSpell extends Spell {
             closest.addEffect(new EffectInstance(Effects.WEAKNESS, duration, 2));
             closest.addEffect(new EffectInstance(Effects.DIG_SLOWDOWN, duration, 3));
 
-            player.displayClientMessage(new StringTextComponent("§fPetrificus Totalus!"), true);
+            player.displayClientMessage(new StringTextComponent("§fПетрификус Тоталус!"), true);
             player.playSound(SoundEvents.ILLUSIONER_CAST_SPELL, 1.0f, 0.9f);
             return true;
         }
 
-        player.displayClientMessage(new StringTextComponent("§7No target found."), true);
+        player.displayClientMessage(new StringTextComponent("§7Цель не найдена."), true);
         return false;
     }
 }

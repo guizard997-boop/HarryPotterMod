@@ -10,7 +10,7 @@ import net.minecraft.world.World;
 public class ReparoSpell extends Spell {
 
     public ReparoSpell() {
-        super("reparo", "Reparo", 30, 15, SpellType.CHARM);
+        super("reparo", "Репаро", 30, 15, SpellType.CHARM);
     }
 
     @Override
@@ -40,12 +40,12 @@ public class ReparoSpell extends Spell {
         }
 
         if (repaired) {
-            player.displayClientMessage(new StringTextComponent("§aReparo!"), true);
+            player.displayClientMessage(new StringTextComponent("§aРепаро!"), true);
             player.playSound(SoundEvents.ANVIL_USE, 0.8f, 1.5f);
             return true;
         }
 
-        player.displayClientMessage(new StringTextComponent("§7Nothing to repair."), true);
+        player.displayClientMessage(new StringTextComponent("§7Нечего чинить."), true);
         return false;
     }
 }

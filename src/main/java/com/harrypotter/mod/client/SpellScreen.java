@@ -13,6 +13,34 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SpellScreen extends Screen {
+    private static final java.util.Map<String, String> DESCRIPTIONS = new java.util.HashMap<>();
+
+    static {
+        DESCRIPTIONS.put("accio", "Притягивает к вам лежащие рядом предметы");
+        DESCRIPTIONS.put("alohomora", "Открывает или закрывает дверь перед вами");
+        DESCRIPTIONS.put("avada_kedavra", "Мгновенно убивает цель (палочка от x1.3)");
+        DESCRIPTIONS.put("bombarda", "Взрыв там, куда вы смотрите. Ломает блоки");
+        DESCRIPTIONS.put("crucio", "Урон, иссушение и замедление (палочка от x1.2)");
+        DESCRIPTIONS.put("diffindo", "Режущий удар по цели");
+        DESCRIPTIONS.put("expecto_patronum", "Защита, регенерация и ночное зрение");
+        DESCRIPTIONS.put("expelliarmus", "Выбивает предмет из руки и отталкивает");
+        DESCRIPTIONS.put("finite_incantatem", "Снимает все эффекты с вас и существ рядом");
+        DESCRIPTIONS.put("homenum_revelio", "Подсвечивает живых существ вокруг");
+        DESCRIPTIONS.put("imperio", "Моб перестаёт нападать (палочка от x1.25)");
+        DESCRIPTIONS.put("incarcerous", "Связывает цель, сильно замедляя");
+        DESCRIPTIONS.put("incendio", "Поджигает место, куда вы смотрите");
+        DESCRIPTIONS.put("levicorpus", "Подбрасывает цель вверх");
+        DESCRIPTIONS.put("lumos", "Даёт ночное зрение");
+        DESCRIPTIONS.put("nox", "Отменяет Люмос");
+        DESCRIPTIONS.put("petrificus_totalus", "Почти полностью обездвиживает цель");
+        DESCRIPTIONS.put("protego", "Временно защищает от урона");
+        DESCRIPTIONS.put("reparo", "Чинит один предмет или часть брони");
+        DESCRIPTIONS.put("sectumsempra", "Тяжёлая рана с сильным уроном");
+        DESCRIPTIONS.put("stupefy", "Урон, замедление и слепота цели");
+        DESCRIPTIONS.put("wingardium_leviosa", "Поднимает в воздух предметы и мобов");
+    }
+
+    private final java.util.Map<Button, String> hints = new java.util.LinkedHashMap<>();
     private final ItemStack wand;
 
     public SpellScreen(ItemStack wand) {
@@ -33,6 +61,7 @@ public class SpellScreen extends Screen {
 
     @Override
     protected void init() {
+        hints.clear();
         List<String> ids = sortedIds();
         int columns = 3;
         int rows = (ids.size() + columns - 1) / columns;
@@ -45,11 +74,11 @@ public class SpellScreen extends Screen {
             String id = ids.get(i);
             String name = SpellRegistry.getSpell(id).getDisplayName();
             if (id.equals(selected)) name = "§e> " + name;
-            addButton(new Button(left + (i % columns) * w, top + (i / columns) * 22, w - 2, 20,
+            hints.put(addButton(new Button(left + (i % columns) * w, top + (i / columns) * 22, w - 2, 20,
                     new StringTextComponent(name), button -> {
                 choose(wand, id);
                 this.minecraft.setScreen(null);
-            }));
+            })), DESCRIPTIONS.getOrDefault(id, ""));
         }
     }
 
@@ -58,10 +87,15 @@ public class SpellScreen extends Screen {
         renderBackground(stack);
         drawCenteredString(stack, this.font, this.title, this.width / 2, 10, 0xFFFFFF);
         super.render(stack, mouseX, mouseY, partialTicks);
+        for (java.util.Map.Entry<Button, String> hint : hints.entrySet()) {
+            if (hint.getKey().isMouseOver(mouseX, mouseY)) {
+                drawCenteredString(stack, this.font, hint.getValue(), this.width / 2, this.height - 14, 0xFFFF80);
+            }
+        }
     }
 
     @Override
     public boolean isPauseScreen() {
-        return false;
+        return true;
     }
 }

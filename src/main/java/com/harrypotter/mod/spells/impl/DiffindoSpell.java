@@ -15,7 +15,7 @@ import java.util.List;
 
 public class DiffindoSpell extends Spell {
     public DiffindoSpell() {
-        super("diffindo", "Diffindo", 20, 10, SpellType.CHARM);
+        super("diffindo", "Диффиндо", 20, 10, SpellType.CHARM);
     }
 
     @Override
@@ -42,7 +42,7 @@ public class DiffindoSpell extends Spell {
 
         if (closest != null) {
             closest.hurt(DamageSource.MAGIC, 5.0f * powerMultiplier);
-            player.displayClientMessage(new StringTextComponent("§cDiffindo!"), true);
+            player.displayClientMessage(new StringTextComponent("§cДиффиндо!"), true);
             player.playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.0f, 1.4f);
             return true;
         }

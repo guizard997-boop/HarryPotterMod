@@ -15,13 +15,13 @@ import java.util.List;
 public class ImperioSpell extends Spell {
 
     public ImperioSpell() {
-        super("imperio", "Imperio", 80, 40, SpellType.DARK);
+        super("imperio", "Империо", 80, 40, SpellType.DARK);
     }
 
     @Override
     public boolean cast(World world, PlayerEntity player, ItemStack wand, float powerMultiplier) {
         if (powerMultiplier < 1.25f) {
-            player.displayClientMessage(new StringTextComponent("§4Your will is not strong enough..."), true);
+            player.displayClientMessage(new StringTextComponent("§4Вашей воле не хватает силы..."), true);
             return false;
         }
 
@@ -52,7 +52,7 @@ public class ImperioSpell extends Spell {
             closest.setLastHurtByMob(null);
             // В будущем можно добавить полноценный mind control
 
-            player.displayClientMessage(new StringTextComponent("§5Imperio!"), true);
+            player.displayClientMessage(new StringTextComponent("§5Империо!"), true);
             player.playSound(SoundEvents.ILLUSIONER_PREPARE_MIRROR, 1.0f, 0.8f);
             return true;
         }

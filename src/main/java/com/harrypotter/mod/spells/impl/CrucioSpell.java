@@ -18,13 +18,13 @@ import java.util.List;
 public class CrucioSpell extends Spell {
 
     public CrucioSpell() {
-        super("crucio", "Crucio", 40, 30, SpellType.DARK);
+        super("crucio", "Круцио", 40, 30, SpellType.DARK);
     }
 
     @Override
     public boolean cast(World world, PlayerEntity player, ItemStack wand, float powerMultiplier) {
         if (powerMultiplier < 1.2f) {
-            player.displayClientMessage(new StringTextComponent("§4You lack the hatred necessary..."), true);
+            player.displayClientMessage(new StringTextComponent("§4Вам не хватает ненависти..."), true);
             return false;
         }
 
@@ -55,7 +55,7 @@ public class CrucioSpell extends Spell {
             closest.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 60, 2));
             closest.addEffect(new EffectInstance(Effects.CONFUSION, 80, 0));
 
-            player.displayClientMessage(new StringTextComponent("§4Crucio!"), true);
+            player.displayClientMessage(new StringTextComponent("§4Круцио!"), true);
             player.playSound(SoundEvents.GHAST_SCREAM, 0.6f, 0.7f);
             return true;
         }

@@ -14,7 +14,7 @@ import java.util.List;
 public class AccioSpell extends Spell {
 
     public AccioSpell() {
-        super("accio", "Accio", 20, 10, SpellType.CHARM);
+        super("accio", "Акцио", 20, 10, SpellType.CHARM);
     }
 
     @Override
@@ -34,12 +34,12 @@ public class AccioSpell extends Spell {
         }
 
         if (pulled > 0) {
-            player.displayClientMessage(new StringTextComponent("§aAccio! (" + pulled + " items)"), true);
+            player.displayClientMessage(new StringTextComponent("§aАкцио! (" + pulled + " предм.)"), true);
             player.playSound(SoundEvents.ENDERMAN_TELEPORT, 0.7f, 1.4f);
             return true;
         }
 
-        player.displayClientMessage(new StringTextComponent("§7Nothing to summon."), true);
+        player.displayClientMessage(new StringTextComponent("§7Нечего призывать."), true);
         return false;
     }
 }

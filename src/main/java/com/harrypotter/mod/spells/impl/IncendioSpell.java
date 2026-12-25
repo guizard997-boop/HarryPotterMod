@@ -16,7 +16,7 @@ import net.minecraft.world.World;
 public class IncendioSpell extends Spell {
 
     public IncendioSpell() {
-        super("incendio", "Incendio", 20, 10, SpellType.CHARM);
+        super("incendio", "Инсендио", 20, 10, SpellType.CHARM);
     }
 
     @Override
@@ -32,14 +32,14 @@ public class IncendioSpell extends Spell {
 
             if (world.isEmptyBlock(pos)) {
                 world.setBlock(pos, Blocks.FIRE.defaultBlockState(), 3);
-                player.displayClientMessage(new StringTextComponent("§6Incendio!"), true);
+                player.displayClientMessage(new StringTextComponent("§6Инсендио!"), true);
                 player.playSound(SoundEvents.FIRECHARGE_USE, 1.0f, 1.0f);
                 return true;
             }
         }
 
         // Можно добавить поджигание сущностей позже
-        player.displayClientMessage(new StringTextComponent("§7No valid target."), true);
+        player.displayClientMessage(new StringTextComponent("§7Нет подходящей цели."), true);
         return false;
     }
 }
