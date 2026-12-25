@@ -38,7 +38,7 @@ public class ModRenderers {
     private static <T extends MobEntity> void biped(EntityType<T> type, String texture, float scale) {
         ResourceLocation location = new ResourceLocation("textures/entity/" + texture + ".png");
         RenderingRegistry.registerEntityRenderingHandler(type, manager ->
-                new BipedRenderer<T, BipedModel<T>>(manager, new BipedModel<T>(0.0F, 0.0F, 64, 64), 0.5F) {
+                new BipedRenderer<T, BipedModel<T>>(manager, new BipedModel<T>(net.minecraft.client.renderer.RenderType::entityCutoutNoCull, 0.0F, 0.0F, 64, 64), 0.5F) {
                     @Override
                     public ResourceLocation getTextureLocation(T e) {
                         return location;
