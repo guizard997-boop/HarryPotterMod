@@ -1,0 +1,39 @@
+{
+  "itemGroup.harrypottertab": "Гарри Поттер",
+
+  "item.harrypotter.harry_wand": "Палочка Гарри",
+  "item.harrypotter.hermione_wand": "Палочка Гермионы",
+  "item.harrypotter.ron_wand": "Палочка Рона",
+  "item.harrypotter.voldemort_wand": "Палочка Волан-де-Морта",
+  "item.harrypotter.elder_wand": "Бузинная палочка",
+  "item.harrypotter.snape_wand": "Палочка Снейпа",
+  "item.harrypotter.draco_wand": "Палочка Драко",
+  "item.harrypotter.bellatrix_wand": "Палочка Беллатрисы",
+
+  "item.harrypotter.dementor_spawn_egg": "Яйцо призыва Дементора",
+  "item.harrypotter.death_eater_spawn_egg": "Яйцо призыва Пожирателя Смерти",
+  "item.harrypotter.acromantula_spawn_egg": "Яйцо призыва Акромантулы",
+  "item.harrypotter.house_elf_spawn_egg": "Яйцо призыва Домового эльфа",
+  "item.harrypotter.phoenix_spawn_egg": "Яйцо призыва Феникса",
+  "item.harrypotter.harry_potter_spawn_egg": "Яйцо призыва Гарри Поттера",
+  "item.harrypotter.hermione_spawn_egg": "Яйцо призыва Гермионы",
+  "item.harrypotter.ron_spawn_egg": "Яйцо призыва Рона",
+  "item.harrypotter.voldemort_spawn_egg": "Яйцо призыва Волан-де-Морта",
+  "item.harrypotter.dumbledore_spawn_egg": "Яйцо призыва Дамблдора",
+  "item.harrypotter.snape_spawn_egg": "Яйцо призыва Снейпа",
+
+  "entity.harrypotter.dementor": "Дементор",
+  "entity.harrypotter.death_eater": "Пожиратель Смерти",
+  "entity.harrypotter.acromantula": "Акромантула",
+  "entity.harrypotter.house_elf": "Домовой эльф",
+  "entity.harrypotter.phoenix": "Феникс",
+  "entity.harrypotter.harry_potter": "Гарри Поттер",
+  "entity.harrypotter.hermione": "Гермиона Грейнджер",
+  "entity.harrypotter.ron": "Рон Уизли",
+  "entity.harrypotter.voldemort": "Волан-де-Морт",
+  "entity.harrypotter.dumbledore": "Альбус Дамблдор",
+  "entity.harrypotter.snape": "Северус Снейп",
+
+  "key.categories.harrypotter": "Гарри Поттер",
+  "key.harrypotter.cycle_spell": "Сменить заклинание"
+}

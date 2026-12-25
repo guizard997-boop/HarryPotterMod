@@ -1,0 +1,39 @@
+{
+  "itemGroup.harrypottertab": "Harry Potter",
+
+  "item.harrypotter.harry_wand": "Harry's Wand",
+  "item.harrypotter.hermione_wand": "Hermione's Wand",
+  "item.harrypotter.ron_wand": "Ron's Wand",
+  "item.harrypotter.voldemort_wand": "Voldemort's Wand",
+  "item.harrypotter.elder_wand": "Elder Wand",
+  "item.harrypotter.snape_wand": "Snape's Wand",
+  "item.harrypotter.draco_wand": "Draco's Wand",
+  "item.harrypotter.bellatrix_wand": "Bellatrix's Wand",
+
+  "item.harrypotter.dementor_spawn_egg": "Dementor Spawn Egg",
+  "item.harrypotter.death_eater_spawn_egg": "Death Eater Spawn Egg",
+  "item.harrypotter.acromantula_spawn_egg": "Acromantula Spawn Egg",
+  "item.harrypotter.house_elf_spawn_egg": "House-Elf Spawn Egg",
+  "item.harrypotter.phoenix_spawn_egg": "Phoenix Spawn Egg",
+  "item.harrypotter.harry_potter_spawn_egg": "Harry Potter Spawn Egg",
+  "item.harrypotter.hermione_spawn_egg": "Hermione Spawn Egg",
+  "item.harrypotter.ron_spawn_egg": "Ron Spawn Egg",
+  "item.harrypotter.voldemort_spawn_egg": "Voldemort Spawn Egg",
+  "item.harrypotter.dumbledore_spawn_egg": "Dumbledore Spawn Egg",
+  "item.harrypotter.snape_spawn_egg": "Snape Spawn Egg",
+
+  "entity.harrypotter.dementor": "Dementor",
+  "entity.harrypotter.death_eater": "Death Eater",
+  "entity.harrypotter.acromantula": "Acromantula",
+  "entity.harrypotter.house_elf": "House-Elf",
+  "entity.harrypotter.phoenix": "Phoenix",
+  "entity.harrypotter.harry_potter": "Harry Potter",
+  "entity.harrypotter.hermione": "Hermione Granger",
+  "entity.harrypotter.ron": "Ron Weasley",
+  "entity.harrypotter.voldemort": "Lord Voldemort",
+  "entity.harrypotter.dumbledore": "Albus Dumbledore",
+  "entity.harrypotter.snape": "Severus Snape",
+
+  "key.categories.harrypotter": "Harry Potter",
+  "key.harrypotter.cycle_spell": "Cycle Spell"
+}

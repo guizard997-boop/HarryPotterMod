@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="harrypotter"
+version="1.0.0"
+displayName="Harry Potter Mod"
+authors="Grok & You"
+description='''
+Harry Potter mod for Minecraft 1.16.5.
+Character wands, spells, NPCs and magical creatures.
+'''
+
+[[dependencies.harrypotter]]
+modId="forge"
+mandatory=true
+versionRange="[36,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.harrypotter]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.16.5,1.17)"
+ordering="NONE"
+side="BOTH"

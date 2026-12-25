@@ -1,0 +1,53 @@
+package com.harrypotter.mod.client;
+
+import com.harrypotter.mod.entities.PhoenixEntity;
+import com.harrypotter.mod.init.ModEntities;
+import com.mojang.blaze3d.matrix.MatrixStack;
+import net.minecraft.client.renderer.entity.BipedRenderer;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.SpiderRenderer;
+import net.minecraft.client.renderer.entity.model.BipedModel;
+import net.minecraft.client.renderer.entity.model.ChickenModel;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.MobEntity;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.fml.client.registry.RenderingRegistry;
+
+public class ModRenderers {
+
+    public static void register() {
+        biped(ModEntities.DEMENTOR.get(), "zombie/zombie", 1.2F);
+        biped(ModEntities.DEATH_EATER.get(), "zombie/zombie", 1.0F);
+        biped(ModEntities.HOUSE_ELF.get(), "steve", 0.65F);
+        biped(ModEntities.HARRY_POTTER.get(), "steve", 0.94F);
+        biped(ModEntities.HERMIONE.get(), "steve", 0.9F);
+        biped(ModEntities.RON.get(), "steve", 0.98F);
+        biped(ModEntities.VOLDEMORT.get(), "steve", 1.0F);
+        biped(ModEntities.DUMBLEDORE.get(), "steve", 1.0F);
+        biped(ModEntities.SNAPE.get(), "steve", 1.0F);
+        RenderingRegistry.registerEntityRenderingHandler(ModEntities.ACROMANTULA.get(), SpiderRenderer::new);
+        RenderingRegistry.registerEntityRenderingHandler(ModEntities.PHOENIX.get(), manager ->
+                new MobRenderer<PhoenixEntity, ChickenModel<PhoenixEntity>>(manager, new ChickenModel<>(), 0.3F) {
+                    @Override
+                    public ResourceLocation getTextureLocation(PhoenixEntity e) {
+                        return new ResourceLocation("textures/entity/chicken.png");
+                    }
+                });
+    }
+
+    private static <T extends MobEntity> void biped(EntityType<T> type, String texture, float scale) {
+        ResourceLocation location = new ResourceLocation("textures/entity/" + texture + ".png");
+        RenderingRegistry.registerEntityRenderingHandler(type, manager ->
+                new BipedRenderer<T, BipedModel<T>>(manager, new BipedModel<T>(0.0F, 0.0F, 64, 64), 0.5F) {
+                    @Override
+                    public ResourceLocation getTextureLocation(T e) {
+                        return location;
+                    }
+
+                    @Override
+                    protected void scale(T e, MatrixStack stack, float partialTicks) {
+                        stack.scale(scale, scale, scale);
+                    }
+                });
+    }
+}
