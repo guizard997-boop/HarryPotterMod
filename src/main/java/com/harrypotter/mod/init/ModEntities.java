@@ -83,4 +83,23 @@ public class ModEntities {
                     () -> EntityType.Builder.of(SnapeNPC::new, EntityClassification.CREATURE)
                             .sized(0.6f, 1.9f)
                             .build(new ResourceLocation(HarryPotterMod.MOD_ID, "snape").toString()));
+
+    public static final java.util.Map<String, RegistryObject<EntityType<WizardNPC>>> WIZARDS = new java.util.LinkedHashMap<>();
+    static {
+        for (String id : new String[]{"mcgonagall", "hagrid", "flitwick", "lupin", "sirius", "neville", "luna", "ginny", "draco"}) {
+            WIZARDS.put(id, ENTITIES.register(id, () -> EntityType.Builder
+                    .<WizardNPC>of(WizardNPC::new, EntityClassification.CREATURE)
+                    .sized(0.6f, 1.8f)
+                    .build("harrypotter:" + id)));
+        }
+    }
+    public static final java.util.Map<String, RegistryObject<EntityType<DarkWizardNPC>>> DARK_WIZARDS = new java.util.LinkedHashMap<>();
+    static {
+        for (String id : new String[]{"bellatrix", "lucius"}) {
+            DARK_WIZARDS.put(id, ENTITIES.register(id, () -> EntityType.Builder
+                    .<DarkWizardNPC>of(DarkWizardNPC::new, EntityClassification.MONSTER)
+                    .sized(0.6f, 1.8f)
+                    .build("harrypotter:" + id)));
+        }
+    }
 }

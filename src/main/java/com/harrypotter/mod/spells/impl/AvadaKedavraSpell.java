@@ -22,10 +22,6 @@ public class AvadaKedavraSpell extends Spell {
     @Override
     public boolean cast(World world, PlayerEntity player, ItemStack wand, float powerMultiplier) {
         // Только на палочках с высоким множителем (Voldemort / Elder) будет реально сильным
-        if (powerMultiplier < 1.3f) {
-            player.displayClientMessage(new StringTextComponent("§4Палочка противится Тёмным искусствам..."), true);
-            return false;
-        }
 
         double range = 20.0 * powerMultiplier;
         Vector3d look = player.getLookAngle();
@@ -52,7 +48,7 @@ public class AvadaKedavraSpell extends Spell {
 
         if (closest != null) {
             // Мгновенная смерть (в креативе не убивает игроков обычно, но мобов да)
-            closest.hurt(DamageSource.MAGIC, Float.MAX_VALUE);
+            closest.hurt(DamageSource.indirectMagic(player, player), Float.MAX_VALUE);
             // Дополнительно на всякий случай
             if (closest.getHealth() > 0) {
                 closest.setHealth(0);

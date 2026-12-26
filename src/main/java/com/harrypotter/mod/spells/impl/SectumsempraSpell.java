@@ -46,7 +46,7 @@ public class SectumsempraSpell extends Spell {
 
         if (closest != null) {
             float damage = 8.0f * powerMultiplier;
-            closest.hurt(DamageSource.MAGIC, damage);
+            closest.hurt(DamageSource.indirectMagic(player, player), damage);
             closest.addEffect(new EffectInstance(Effects.WITHER, 100, 1)); // кровотечение
 
             player.displayClientMessage(new StringTextComponent("§4Сектумсемпра!"), true);

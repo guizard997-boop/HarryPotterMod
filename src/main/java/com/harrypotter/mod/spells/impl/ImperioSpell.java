@@ -20,10 +20,6 @@ public class ImperioSpell extends Spell {
 
     @Override
     public boolean cast(World world, PlayerEntity player, ItemStack wand, float powerMultiplier) {
-        if (powerMultiplier < 1.25f) {
-            player.displayClientMessage(new StringTextComponent("§4Вашей воле не хватает силы..."), true);
-            return false;
-        }
 
         double range = 8.0;
         Vector3d look = player.getLookAngle();

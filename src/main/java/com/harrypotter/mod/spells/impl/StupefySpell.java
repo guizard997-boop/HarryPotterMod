@@ -48,7 +48,7 @@ public class StupefySpell extends Spell {
 
         if (closest != null) {
             float damage = 4.0f * powerMultiplier;
-            closest.hurt(DamageSource.MAGIC, damage);
+            closest.hurt(DamageSource.indirectMagic(player, player), damage);
 
             // Оглушение
             int duration = (int) (60 * powerMultiplier); // 3 секунды

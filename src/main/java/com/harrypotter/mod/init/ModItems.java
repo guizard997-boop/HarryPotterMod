@@ -58,6 +58,9 @@ public class ModItems {
     public static final RegistryObject<Item> RACING_BROOM = ITEMS.register("racing_broom",
             () -> new com.harrypotter.mod.items.BroomItem(new Item.Properties().tab(ModItemGroup.HARRY_POTTER_TAB).stacksTo(1), 1.1D));
 
+    public static final RegistryObject<Item> PORTKEY = ITEMS.register("portkey",
+            () -> new com.harrypotter.mod.story.PortkeyItem(new Item.Properties().tab(ModItemGroup.HARRY_POTTER_TAB).stacksTo(1)));
+
     // ========== SPAWN EGGS ==========
 
     public static final RegistryObject<Item> DEMENTOR_SPAWN_EGG = ITEMS.register("dementor_spawn_egg",
@@ -105,6 +108,34 @@ public class ModItems {
                     new Item.Properties().tab(ModItemGroup.HARRY_POTTER_TAB)));
 
     // Creative Tab
+    static {
+        String[][] woods = {{"holly", "остролист"}, {"yew", "тис"}, {"vine", "виноградная лоза"}, {"willow", "ива"}, {"elder_wood", "бузина"}, {"hawthorn", "боярышник"}, {"walnut", "грецкий орех"}, {"oak", "дуб"}, {"ash", "ясень"}, {"maple", "клён"}, {"cherry", "вишня"}, {"cedar", "кедр"}, {"ebony", "чёрное дерево"}, {"chestnut", "каштан"}, {"cypress", "кипарис"}, {"rowan", "рябина"}, {"beech", "бук"}, {"elm", "вяз"}};
+        String[][] cores = {{"phoenix", "перо феникса"}, {"dragon", "жила дракона"}, {"unicorn", "волос единорога"}};
+        for (String[] wood : woods) {
+            for (String[] core : cores) {
+                ITEMS.register("wand_" + wood[0] + "_" + core[0], () -> new WandItem(
+                        new Item.Properties().tab(ModItemGroup.HARRY_POTTER_TAB).stacksTo(1), "", wood[1], core[1], 1.0F));
+            }
+        }
+        for (String set : new String[]{"gryffindor", "slytherin", "ravenclaw", "hufflepuff", "dark", "auror"}) {
+            for (net.minecraft.inventory.EquipmentSlotType slot : net.minecraft.inventory.EquipmentSlotType.values()) {
+                if (slot.getType() != net.minecraft.inventory.EquipmentSlotType.Group.ARMOR) continue;
+                ITEMS.register(set + "_" + slot.getName(), () -> new net.minecraft.item.ArmorItem(
+                        new com.harrypotter.mod.items.RobeMaterial(set), slot,
+                        new Item.Properties().tab(ModItemGroup.HARRY_POTTER_TAB)));
+            }
+        }
+        ITEMS.register("invisibility_cloak", () -> new com.harrypotter.mod.items.CloakItem(
+                new Item.Properties().tab(ModItemGroup.HARRY_POTTER_TAB)));
+        for (java.util.Map<String, ?> group : java.util.Arrays.asList(ModEntities.WIZARDS, ModEntities.DARK_WIZARDS)) {
+            for (String id : group.keySet()) {
+                ITEMS.register(id + "_spawn_egg", () -> new com.harrypotter.mod.items.ModSpawnEggItem(
+                        () -> (net.minecraft.entity.EntityType<?>) ((RegistryObject<?>) group.get(id)).get(),
+                        0xFFFFFF, 0xFFFFFF, new Item.Properties().tab(ModItemGroup.HARRY_POTTER_TAB)));
+            }
+        }
+    }
+
     public static class ModItemGroup {
         public static final ItemGroup HARRY_POTTER_TAB = new ItemGroup("harrypottertab") {
             @Override

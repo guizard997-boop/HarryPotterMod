@@ -41,7 +41,7 @@ public class DiffindoSpell extends Spell {
         }
 
         if (closest != null) {
-            closest.hurt(DamageSource.MAGIC, 5.0f * powerMultiplier);
+            closest.hurt(DamageSource.indirectMagic(player, player), 5.0f * powerMultiplier);
             player.displayClientMessage(new StringTextComponent("§cДиффиндо!"), true);
             player.playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.0f, 1.4f);
             return true;

@@ -39,6 +39,7 @@ public class ClientEvents {
         if (wand == null || event.getScrollDelta() == 0) return;
 
         List<String> ids = SpellScreen.sortedIds();
+        ids.removeIf(id -> !SpellScreen.known(wand, id));
         int step = event.getScrollDelta() > 0 ? -1 : 1;
         int next = Math.floorMod(ids.indexOf(WandItem.getSelectedSpell(wand)) + step, ids.size());
         SpellScreen.choose(wand, ids.get(next));

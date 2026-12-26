@@ -23,10 +23,6 @@ public class CrucioSpell extends Spell {
 
     @Override
     public boolean cast(World world, PlayerEntity player, ItemStack wand, float powerMultiplier) {
-        if (powerMultiplier < 1.2f) {
-            player.displayClientMessage(new StringTextComponent("§4Вам не хватает ненависти..."), true);
-            return false;
-        }
 
         double range = 12.0;
         Vector3d look = player.getLookAngle();
@@ -50,7 +46,7 @@ public class CrucioSpell extends Spell {
         }
 
         if (closest != null) {
-            closest.hurt(DamageSource.MAGIC, 2.0f * powerMultiplier);
+            closest.hurt(DamageSource.indirectMagic(player, player), 2.0f * powerMultiplier);
             closest.addEffect(new EffectInstance(Effects.WITHER, 60, 1));
             closest.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 60, 2));
             closest.addEffect(new EffectInstance(Effects.CONFUSION, 80, 0));

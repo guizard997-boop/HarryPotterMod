@@ -18,6 +18,9 @@ public class ModEntityAttributes {
         event.put(ModEntities.HOUSE_ELF.get(), HouseElfEntity.createAttributes().build());
         event.put(ModEntities.PHOENIX.get(), PhoenixEntity.createAttributes().build());
 
+        ModEntities.WIZARDS.values().forEach(t -> event.put(t.get(), WizardNPC.createAttributes().build()));
+        ModEntities.DARK_WIZARDS.values().forEach(t -> event.put(t.get(), DarkWizardNPC.createAttributes().build()));
+
         // NPCs
         event.put(ModEntities.HARRY_POTTER.get(), HarryPotterNPC.createAttributes().build());
         event.put(ModEntities.HERMIONE.get(), HermioneNPC.createAttributes().build());

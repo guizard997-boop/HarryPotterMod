@@ -58,7 +58,15 @@ public class WandItem extends Item {
             Spell spell = SpellRegistry.getSpell(spellId);
 
             if (spell != null) {
-                boolean success = spell.cast(world, player, stack, this.powerMultiplier);
+                if (!player.isCreative()) {
+                    int need = com.harrypotter.mod.story.Story.requiredYear(spell.getId());
+                    if (com.harrypotter.mod.story.Story.year(player) < need) {
+                        player.displayClientMessage(new net.minecraft.util.text.StringTextComponent(
+                                need > 7 ? "§cЭто заклятие откроется только после прохождения." : "§cЭто изучают на " + need + " курсе."), true);
+                        return net.minecraft.util.ActionResult.fail(stack);
+                    }
+                }
+                boolean success = spell.cast(world, player, stack, com.harrypotter.mod.story.Story.power(player));
                 if (success) {
                     spawnParticles((net.minecraft.world.server.ServerWorld) world, player, spell);
                     // Можно добавить кулдаун или расход маны позже
@@ -84,10 +92,9 @@ public class WandItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable World world, List<ITextComponent> tooltip, ITooltipFlag flag) {
-        tooltip.add(new StringTextComponent("Владелец: " + ru(ownerName)).withStyle(TextFormatting.GOLD));
+        if (!ownerName.isEmpty())         tooltip.add(new StringTextComponent("Владелец: " + ru(ownerName)).withStyle(TextFormatting.GOLD));
         tooltip.add(new StringTextComponent("Древесина: " + ru(wood)).withStyle(TextFormatting.GRAY));
         tooltip.add(new StringTextComponent("Сердцевина: " + ru(core)).withStyle(TextFormatting.GRAY));
-        tooltip.add(new StringTextComponent("Сила: x" + powerMultiplier).withStyle(TextFormatting.AQUA));
 
         String selected = getSelectedSpell(stack);
         tooltip.add(new StringTextComponent("Заклинание: " + (SpellRegistry.getSpell(selected) != null ? SpellRegistry.getSpell(selected).getDisplayName() : selected)).withStyle(TextFormatting.GREEN));
@@ -138,5 +145,15 @@ public class WandItem extends Item {
             net.minecraft.util.math.vector.Vector3d p = from.add(player.getLookAngle().scale(d));
             world.sendParticles(particle, p.x, p.y - 0.2D, p.z, 2, 0.05D, 0.05D, 0.05D, 0.01D);
         }
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, World world, net.minecraft.entity.Entity entity, int slot, boolean selected) {
+        if (world.isClientSide || !(entity instanceof PlayerEntity)) return;
+        PlayerEntity player = (PlayerEntity) entity;
+        int year = com.harrypotter.mod.story.Story.year(player);
+        String task = com.harrypotter.mod.story.Story.task(player);
+        if (stack.getOrCreateTag().getInt("Year") != year) stack.getOrCreateTag().putInt("Year", year);
+        if (!stack.getOrCreateTag().getString("Task").equals(task)) stack.getOrCreateTag().putString("Task", task);
     }
 }

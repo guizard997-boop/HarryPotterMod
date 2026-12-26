@@ -16,15 +16,26 @@ import net.minecraftforge.fml.client.registry.RenderingRegistry;
 public class ModRenderers {
 
     public static void register() {
+        biped(ModEntities.WIZARDS.get("mcgonagall").get(), "professor", 1.0F);
+        biped(ModEntities.WIZARDS.get("hagrid").get(), "auror", 1.45F);
+        biped(ModEntities.WIZARDS.get("flitwick").get(), "professor", 0.6F);
+        biped(ModEntities.WIZARDS.get("lupin").get(), "auror", 1.0F);
+        biped(ModEntities.WIZARDS.get("sirius").get(), "auror", 1.02F);
+        biped(ModEntities.WIZARDS.get("neville").get(), "student", 0.95F);
+        biped(ModEntities.WIZARDS.get("luna").get(), "student", 0.9F);
+        biped(ModEntities.WIZARDS.get("ginny").get(), "student", 0.88F);
+        biped(ModEntities.WIZARDS.get("draco").get(), "student", 0.95F);
+        biped(ModEntities.DARK_WIZARDS.get("bellatrix").get(), "dark", 0.97F);
+        biped(ModEntities.DARK_WIZARDS.get("lucius").get(), "dark", 1.02F);
         biped(ModEntities.DEMENTOR.get(), "zombie/zombie", 1.2F);
-        biped(ModEntities.DEATH_EATER.get(), "wizard", 1.0F);
+        biped(ModEntities.DEATH_EATER.get(), "dark", 1.0F);
         biped(ModEntities.HOUSE_ELF.get(), "steve", 0.65F);
-        biped(ModEntities.HARRY_POTTER.get(), "wizard", 0.94F);
-        biped(ModEntities.HERMIONE.get(), "wizard", 0.9F);
-        biped(ModEntities.RON.get(), "wizard", 0.98F);
-        biped(ModEntities.VOLDEMORT.get(), "wizard", 1.0F);
-        biped(ModEntities.DUMBLEDORE.get(), "wizard", 1.0F);
-        biped(ModEntities.SNAPE.get(), "wizard", 1.0F);
+        biped(ModEntities.HARRY_POTTER.get(), "student", 0.94F);
+        biped(ModEntities.HERMIONE.get(), "student", 0.9F);
+        biped(ModEntities.RON.get(), "student", 0.98F);
+        biped(ModEntities.VOLDEMORT.get(), "dark", 1.0F);
+        biped(ModEntities.DUMBLEDORE.get(), "professor", 1.0F);
+        biped(ModEntities.SNAPE.get(), "professor", 1.0F);
         RenderingRegistry.registerEntityRenderingHandler(ModEntities.ACROMANTULA.get(), manager ->
                 new SpiderRenderer<com.harrypotter.mod.entities.AcromantulaEntity>(manager) {
                     @Override
@@ -42,8 +53,8 @@ public class ModRenderers {
     }
 
     private static <T extends MobEntity> void biped(EntityType<T> type, String texture, float scale) {
-        ResourceLocation location = texture.equals("wizard")
-                ? new ResourceLocation("harrypotter", "textures/entity/wizard.png")
+        ResourceLocation location = !texture.equals("steve") && !texture.startsWith("zombie")
+                ? new ResourceLocation("harrypotter", "textures/entity/" + texture + ".png")
                 : new ResourceLocation("textures/entity/" + texture + ".png");
         RenderingRegistry.registerEntityRenderingHandler(type, manager ->
                 new BipedRenderer<T, BipedModel<T>>(manager, new BipedModel<T>(net.minecraft.client.renderer.RenderType::entityCutoutNoCull, 0.0F, 0.0F, 64, 64), 0.5F) {
