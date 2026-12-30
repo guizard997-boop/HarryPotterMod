@@ -136,6 +136,12 @@ public class ModItems {
         }
     }
 
+    static {
+        for (String id : new String[]{"philosopher_stone", "basilisk_fang", "time_turner", "golden_egg", "prophecy", "memory_vial", "locket", "cup", "diadem"}) {
+            ITEMS.register(id, () -> new Item(new Item.Properties().tab(ModItemGroup.HARRY_POTTER_TAB)));
+        }
+    }
+
     public static class ModItemGroup {
         public static final ItemGroup HARRY_POTTER_TAB = new ItemGroup("harrypottertab") {
             @Override

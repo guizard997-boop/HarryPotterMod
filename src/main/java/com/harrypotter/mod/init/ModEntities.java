@@ -86,7 +86,7 @@ public class ModEntities {
 
     public static final java.util.Map<String, RegistryObject<EntityType<WizardNPC>>> WIZARDS = new java.util.LinkedHashMap<>();
     static {
-        for (String id : new String[]{"mcgonagall", "hagrid", "flitwick", "lupin", "sirius", "neville", "luna", "ginny", "draco"}) {
+        for (String id : new String[]{"arthur", "molly", "slughorn", "trelawney", "sprout", "tonks", "moody", "kingsley", "cedric", "cho", "ollivander", "pomfrey", "mcgonagall", "hagrid", "flitwick", "lupin", "sirius", "neville", "luna", "ginny", "draco"}) {
             WIZARDS.put(id, ENTITIES.register(id, () -> EntityType.Builder
                     .<WizardNPC>of(WizardNPC::new, EntityClassification.CREATURE)
                     .sized(0.6f, 1.8f)
@@ -95,7 +95,7 @@ public class ModEntities {
     }
     public static final java.util.Map<String, RegistryObject<EntityType<DarkWizardNPC>>> DARK_WIZARDS = new java.util.LinkedHashMap<>();
     static {
-        for (String id : new String[]{"bellatrix", "lucius"}) {
+        for (String id : new String[]{"greyback", "umbridge", "quirrell", "pettigrew", "bellatrix", "lucius"}) {
             DARK_WIZARDS.put(id, ENTITIES.register(id, () -> EntityType.Builder
                     .<DarkWizardNPC>of(DarkWizardNPC::new, EntityClassification.MONSTER)
                     .sized(0.6f, 1.8f)

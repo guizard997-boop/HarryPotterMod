@@ -69,8 +69,8 @@ public class WandItem extends Item {
                 boolean success = spell.cast(world, player, stack, com.harrypotter.mod.story.Story.power(player));
                 if (success) {
                     spawnParticles((net.minecraft.world.server.ServerWorld) world, player, spell);
+                    com.harrypotter.mod.story.Story.onCast(player, spell.getId());
                     // Можно добавить кулдаун или расход маны позже
-                    player.getCooldowns().addCooldown(this, spell.getCooldown());
                 }
             } else {
                 player.displayClientMessage(new StringTextComponent("§cЗаклинание не выбрано!"), true);

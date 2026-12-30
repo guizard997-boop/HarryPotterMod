@@ -43,7 +43,7 @@ public class PortkeyItem extends Item {
             data.putLong("place", origin.asLong());
         }
         player.teleportTo(origin.getX() + 2.5D, origin.getY() + 1, origin.getZ() + 7.5D);
-        spawnEnemies((ServerWorld) world, origin, year);
+        populate((ServerWorld) world, origin, player);
         player.displayClientMessage(new StringTextComponent("§6" + Story.task(player)), false);
         return ActionResult.success(stack);
     }
@@ -118,12 +118,28 @@ public class PortkeyItem extends Item {
                 net.minecraft.state.properties.DoubleBlockHalf.UPPER), 18);
     }
 
-    private static void spawnEnemies(ServerWorld world, BlockPos o, int year) {
-        EntityType<?> type = Story.enemy(year);
+    public static void populate(ServerWorld world, BlockPos o, PlayerEntity player) {
+        String[] q = Story.current(player);
+        if (q == null || q[0].equals("CAST")) return;
+        net.minecraft.util.ResourceLocation id = new net.minecraft.util.ResourceLocation(q[1]);
         AxisAlignedBB area = new AxisAlignedBB(o, o.offset(25, 8, 15));
+        if (q[0].equals("ITEM")) {
+            Item item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(id);
+            boolean there = !world.getEntitiesOfClass(net.minecraft.entity.item.ItemEntity.class, area,
+                    e -> e.getItem().getItem() == item).isEmpty();
+            if (!there) {
+                net.minecraft.entity.item.ItemEntity drop = new net.minecraft.entity.item.ItemEntity(
+                        world, o.getX() + 20.5D, o.getY() + 1.5D, o.getZ() + 7.5D, new ItemStack(item));
+                drop.setExtendedLifetime();
+                world.addFreshEntity(drop);
+            }
+            return;
+        }
+        EntityType<?> type = net.minecraftforge.registries.ForgeRegistries.ENTITIES.getValue(id);
         int alive = world.getEntitiesOfClass(MobEntity.class, area, e -> e.getType() == type && e.isAlive()).size();
-        for (int i = alive; i < Story.goal(year); i++) {
-            spawn(world, type, o.offset(12 + i % 5 * 2, 1, 3 + i / 5 * 4));
+        int need = q[0].equals("TALK") ? 1 : Integer.parseInt(q[2]) - Story.data(player).getInt("kills");
+        for (int i = alive; i < need; i++) {
+            spawn(world, type, q[0].equals("TALK") ? o.offset(4, 1, 5) : o.offset(12 + i % 5 * 2, 1, 3 + i / 5 * 4));
         }
     }
 

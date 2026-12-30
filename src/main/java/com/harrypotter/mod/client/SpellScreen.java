@@ -65,15 +65,30 @@ public class SpellScreen extends Screen {
         Network.CHANNEL.sendToServer(new Network.SelectSpell(id));
     }
 
+    private int page;
+
+    private void turn(int step) {
+        page += step;
+        this.buttons.clear();
+        this.children.clear();
+        init();
+    }
+
     @Override
     protected void init() {
         hints.clear();
-        List<String> ids = sortedIds();
+        List<String> all = sortedIds();
+        all.sort((a, b) -> Boolean.compare(!known(wand, a), !known(wand, b)));
+        int pages = (all.size() + 23) / 24;
+        page = Math.floorMod(page, pages);
+        List<String> ids = all.subList(page * 24, Math.min(all.size(), page * 24 + 24));
+        addButton(new Button(this.width / 2 - 105, 20, 50, 20, new StringTextComponent("<"), b -> turn(-1)));
+        addButton(new Button(this.width / 2 + 55, 20, 50, 20, new StringTextComponent(">"), b -> turn(1)));
         int columns = 3;
         int rows = (ids.size() + columns - 1) / columns;
         int w = Math.min(130, (this.width - 20) / columns);
         int left = (this.width - w * columns) / 2;
-        int top = (this.height - rows * 22) / 2 + 8;
+        int top = Math.max(44, (this.height - rows * 22) / 2 + 8);
         String selected = WandItem.getSelectedSpell(wand);
 
         for (int i = 0; i < ids.size(); i++) {
@@ -87,7 +102,9 @@ public class SpellScreen extends Screen {
             }));
             added.active = known(wand, id);
             int need = com.harrypotter.mod.story.Story.requiredYear(id);
-            hints.put(added, added.active ? DESCRIPTIONS.getOrDefault(id, "")
+            hints.put(added, added.active ? (SpellRegistry.getSpell(id) instanceof com.harrypotter.mod.spells.SimpleSpell
+                    ? ((com.harrypotter.mod.spells.SimpleSpell) SpellRegistry.getSpell(id)).getDescription()
+                    : DESCRIPTIONS.getOrDefault(id, ""))
                     : need > 7 ? "Откроется после прохождения" : "Изучается на " + need + " курсе");
         }
     }

@@ -37,6 +37,8 @@ public class SpellRegistry {
         register(new ImperioSpell());
         register(new SectumsempraSpell());
 
+        SimpleSpell.registerAll();
+
         // === Особые ===
         register(new ExpectoPatronumSpell());
     }

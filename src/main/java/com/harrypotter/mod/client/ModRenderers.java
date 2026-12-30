@@ -16,6 +16,22 @@ import net.minecraftforge.fml.client.registry.RenderingRegistry;
 public class ModRenderers {
 
     public static void register() {
+        biped(ModEntities.WIZARDS.get("arthur").get(), "ministry", 1.02F);
+        biped(ModEntities.WIZARDS.get("molly").get(), "healer", 0.95F);
+        biped(ModEntities.WIZARDS.get("slughorn").get(), "professor2", 1.0F);
+        biped(ModEntities.WIZARDS.get("trelawney").get(), "professor2", 0.97F);
+        biped(ModEntities.WIZARDS.get("sprout").get(), "professor2", 0.9F);
+        biped(ModEntities.WIZARDS.get("tonks").get(), "auror", 0.95F);
+        biped(ModEntities.WIZARDS.get("moody").get(), "auror", 1.0F);
+        biped(ModEntities.WIZARDS.get("kingsley").get(), "ministry", 1.08F);
+        biped(ModEntities.WIZARDS.get("cedric").get(), "student2", 1.0F);
+        biped(ModEntities.WIZARDS.get("cho").get(), "student2", 0.92F);
+        biped(ModEntities.WIZARDS.get("ollivander").get(), "professor", 0.95F);
+        biped(ModEntities.WIZARDS.get("pomfrey").get(), "healer", 0.95F);
+        biped(ModEntities.DARK_WIZARDS.get("greyback").get(), "dark", 1.15F);
+        biped(ModEntities.DARK_WIZARDS.get("umbridge").get(), "ministry", 0.88F);
+        biped(ModEntities.DARK_WIZARDS.get("quirrell").get(), "professor2", 1.0F);
+        biped(ModEntities.DARK_WIZARDS.get("pettigrew").get(), "dark", 0.85F);
         biped(ModEntities.WIZARDS.get("mcgonagall").get(), "professor", 1.0F);
         biped(ModEntities.WIZARDS.get("hagrid").get(), "auror", 1.45F);
         biped(ModEntities.WIZARDS.get("flitwick").get(), "professor", 0.6F);
